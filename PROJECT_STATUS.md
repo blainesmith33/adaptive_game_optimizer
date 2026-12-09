@@ -6,6 +6,14 @@ Reviewed: 2026-12-08 (local date).
 
 Architecture and governance design. Project identity: Game Runtime Intelligence (GRI); repository: adaptive_game_optimizer. Main contains README, this status file and three conversation exports with raw JSON companions. No executable implementation, tests, benchmark logs or validated profiles are present. No performance claims have been verified.
 
+## Architectural synthesis — 2026-12-08
+
+The second README revision consolidates the technical continuity deep dive into a coherent architectural foundation. GRI is understood as a human-governed computational performance intelligence platform combining scientific instrumentation, diagnostic intelligence, optimization reasoning and evidence governance. Skyrim is the reference workload and Steam Deck OLED the initial authoritative platform.
+
+The README now explicitly distinguishes hypotheses, observations, controlled evidence, validation, profile approval and activation. It consolidates established architectural invariants and describes a proposed separation of AI reasoning from deterministic enforcement, plus a conceptual generalizable foundation and game-specific application layer. These refinements do not establish executable modules, finalized interfaces, or a broader v0 execution scope.
+
+Documentation maturity has advanced; implementation maturity has not. The next phase remains formal specification.
+
 ## Established design decisions
 
 | Area | Status |
@@ -32,6 +40,14 @@ Architecture and governance design. Project identity: Game Runtime Intelligence 
 - Interactive execution feasibility and restart requirements; no implemented control path.
 - License remains undecided.
 
+## Additional specification work arising from the synthesis
+
+- Formalize evidence and authority states, transitions and applicability checks; distinguish experimental authorization, validation, profile approval and activation.
+- Specify deterministic governance boundaries independent of AI reasoning, including authorization verification, evidence integrity and failure handling.
+- Define subsystem interfaces and the boundary between reusable performance intelligence and game-specific capabilities without premature generalization.
+- Define candidate rationale, uncertainty, diagnostic hypotheses and negative-result retention contracts.
+- Introduce dedicated architecture, governance, benchmark, telemetry, artifact, design-decision and roadmap documents as specifications mature; no new docs directory is required yet.
+
 ## Next work
 
 1. Write benchmark protocol and versioned schema specifications.
@@ -42,4 +58,4 @@ Architecture and governance design. Project identity: Game Runtime Intelligence 
 
 ## Verification and source scope
 
-Reviewed the canonical main tree and README/status plus the three human-visible Markdown conversation exports in extracted_chats. Raw JSON archives were not independently audited. Skyrim Optimization Strategy establishes the design history; Local AI Capabilities and its continuation supply portfolio context, including potential hardware diagnostics and repair verification applications, not implemented integrations. No runtime testing or historical implementation verification was performed. No source code or authorization changes made. See [README.md](README.md) for detailed design and governance.
+Reviewed the canonical main tree and README/status plus the three human-visible Markdown conversation exports in extracted_chats. Raw JSON archives were not independently audited. Skyrim Optimization Strategy establishes the design history; Local AI Capabilities and its continuation supply portfolio context, including potential hardware diagnostics and repair verification applications, not implemented integrations. No runtime testing or historical implementation verification was performed. No source code or authorization changes made. The second documentation revision is based on the technical continuity synthesis and existing canonical documentation; it does not constitute a new archive audit or runtime verification. See [README.md](README.md) for detailed design and governance.
