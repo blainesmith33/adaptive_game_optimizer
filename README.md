@@ -1,347 +1,203 @@
 # Game Runtime Intelligence (GRI)
 
-> AI-assisted benchmarking, telemetry, and evidence-driven optimization platform for reproducible game performance across governed hardware and runtime environments.
+> Human-governed computational performance intelligence for game execution environments.
 
----
+**Repository:** Adaptive Game Optimizer (ADO) · **Phase:** Architecture and governance design · **Reviewed:** 2026-12-08
 
-> **Canonical repository status (2026-12-08):** This branch currently contains documentation only. The capabilities described below are design targets, not verified executable features in this repository.
+GRI is a proposed AI-assisted, hardware-aware platform for observing, characterizing, diagnosing and optimizing game performance through controlled experimentation, comprehensive telemetry, explainable reasoning and reproducible evidence-bound artifacts.
 
-# Overview
+**Implementation status:** This repository contains design documentation and historical conversations, not executable software. No benchmark results, validated profiles or performance improvements have been demonstrated. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-Game Runtime Intelligence (GRI) is an AI-assisted optimization platform designed to scientifically analyze, benchmark, optimize, validate, and govern game performance across specific hardware and software environments.
+## Mission
 
-Unlike traditional optimization tools that rely on generic presets or community recommendations, GRI produces evidence-backed optimization profiles tailored to precisely defined runtime environments.
+Rather than asking which graphics preset is best, GRI asks:
 
-Every recommendation is supported by benchmark evidence, comprehensive telemetry, statistical validation, and explicit human approval before becoming an authoritative optimization profile.
+> Given this exact hardware, game, content, runtime and user objective, what is the highest-quality gameplay experience that can be achieved and reproducibly validated?
 
-The project is designed around the philosophy that optimization should be transparent, reproducible, explainable, and governed—not automated without oversight.
+Generic presets obscure differences in drivers, compatibility layers, content, thermal state and display configuration. Average FPS alone can conceal stutter and poor frame delivery. GRI treats optimization as an experimental engineering problem, not a settings recommendation exercise.
 
----
+Skyrim is the initial reference workload, not the architectural boundary. The Steam Deck OLED is the first authoritative platform, not the permanent hardware limit.
 
-# Project Goals
+## Architectural identity
 
-GRI aims to answer a fundamentally different question than traditional optimization utilities.
+Four complementary responsibilities define the system:
 
-Instead of asking:
+| Responsibility | Purpose |
+| --- | --- |
+| Scientific instrument | Controlled workloads, measurement, repeated experiments and statistical validation |
+| Diagnostic intelligence | Interpret observations, characterize resource pressure and generate competing bottleneck hypotheses |
+| Optimization engine | Propose bounded interventions, explain tradeoffs and evaluate results against user intent |
+| Governance platform | Enforce human authority, evidence provenance, applicability and canonical artifact lifecycle |
 
-> "What graphics settings should I use?"
+Optimization spans the entire hardware/runtime/game envelope: physical CPU/GPU/memory/power/thermals, OS and drivers, Proton and launch options, Gamescope/display/scaling/frame caps, game configuration and installed content.
 
-GRI asks:
+The conceptual architecture has a generalizable foundation (environment identity, telemetry, diagnosis, experimentation, validation, governance and artifacts) and a game-specific application layer (capability models, gameplay routes, content identity, visual objectives and interactive assistance). This is a proposed logical separation, not an approved module layout or a commitment to build a separate product.
 
-> "Given this exact hardware, software, runtime configuration, and optimization objective, what combination of settings provides the highest validated visual quality while maintaining the desired gameplay experience?"
+## Architectural invariants
 
-The objective is not simply to maximize FPS.
+- Explicit human approval is required for every optimization action, including experimental changes and profile activation.
+- Predictions and hypotheses must remain distinguishable from observations and measured results.
+- Authoritative conclusions require controlled validation; human approval alone cannot establish scientific validity.
+- Evidence must be traceable to the environment, configuration and protocol that produced it.
+- Profile authority does not automatically transfer across changed hardware, runtime or content environments.
+- Preserve raw evidence, unsuccessful experiments and outliers; exclusions require predefined objective rules.
+- Canonical human-readable artifacts, not AI conversations or database indexes, are the source of profile authority.
+- Interactive observations remain advisory until formally validated.
+- Unsupported or excluded changes must not be executed; no hidden or autonomous retuning.
+- Initial execution scope is narrow while identity and capability schemas must accommodate future hardware and games.
 
-The objective is to maximize the overall gameplay experience using measurable evidence and reproducible benchmarking.
+These consolidate established design principles; exact enforcement contracts remain to be specified.
 
----
+## Evidence and authority
 
-# Initial Scope
+Technical knowledge informs hypotheses. Observations may support or challenge them. Controlled experiments produce evidence; defined acceptance criteria determine validation; explicit human approval establishes authorized profile status. These are distinct stages, not interchangeable confidence labels.
 
-Version 0 focuses on a single authoritative platform.
+```mermaid
+flowchart TD
+    K[Technical knowledge and observations] --> H[Hypothesis and proposed experiment]
+    H --> A{Human authorizes experiment?}
+    A -->|No| R[Retain proposal without execution]
+    A -->|Yes| E[Controlled experiment and raw evidence]
+    E --> V{Acceptance criteria met?}
+    V -->|No| F[Retain failed evidence and reconsider]
+    V -->|Yes| P{Human approves profile?}
+    P -->|Yes| C[Canonical validated profile]
+    P -->|No| D[Retain validated candidate without authority]
+    C --> X[Separate approval for activation]
+```
 
-## Primary Hardware
+The proposed architecture separates AI reasoning from deterministic enforcement. AI interprets observations, generates hypotheses, prioritizes experiments and explains tradeoffs. Deterministic components should verify evidence integrity, schema validity, authorization, execution boundaries, acceptance criteria and audit records. The AI must not authorize its own actions. This separation is a design refinement; concrete interfaces and implementation remain open.
 
-- Steam Deck OLED
+## Initial authoritative scope (v0)
 
-## Primary Game
+- Hardware: Steam Deck OLED only.
+- Game: The Elder Scrolls V: Skyrim Special Edition.
+- Power: plugged-in benchmarking; record actual conditions for both targets.
 
-- The Elder Scrolls V: Skyrim Special Edition
+| Target | Mode | Output | Refresh | FPS objective | Frame budget |
+| --- | --- | --- | --- | --- | --- |
+| A | Handheld Gaming Mode | Native 1280×800 | 90 Hz | 45 | 22.22 ms |
+| B | Docked Desktop Mode | 2560×1440 | 120 Hz | 40 | 25 ms |
 
-## Runtime Targets
+These are objectives, not measured outcomes. Ideal fixed-refresh cadence is two refresh intervals per frame for A and three for B; actual delivery must be measured. FSR is a candidate for docked scaling; XeSS only if supported by the actual runtime.
 
-### Gaming Mode
+Smoothness, consistent frametimes, pacing, stutter and 1% lows take precedence over visual fidelity. Maximize visual quality within the accepted smoothness envelope, not average FPS indiscriminately. Exact objective function, thresholds and visual evaluation remain open.
 
-- Native 1280×800
-- 90 Hz refresh rate
-- 45 FPS performance target
-- Plugged-in benchmarking
-- Smoothness prioritized over raw frame rate
+### Independent content domains
 
-### Desktop Mode
+Native baseline: Skyrim SE plus official expansions only; exclude Creation Club, community mods, SKSE, ENB/ReShade and additional frameworks.
 
-- Docked Steam Deck OLED
-- 2560×1440 output
-- 120 Hz display
-- 40 FPS performance target
-- FSR available when beneficial
-- Visual quality maximized while preserving stable frame pacing
+Personalized baseline: actual installed content, Creation Club, mods, load order, INI and runtime configuration. Authority is limited to the exact validated snapshot; changes require revalidation.
 
-Although Skyrim serves as the initial implementation target, the architecture is intentionally designed to support additional games and hardware platforms in the future.
+The two display targets and two content baselines form four independent validation domains. Evidence in one does not automatically validate another.
 
----
+## Logical subsystems
 
-# Core Features
+These are responsibilities, not existing executable modules.
 
-## Controlled Benchmarking
+| Subsystem | Intended contract |
+| --- | --- |
+| Environment identity | Capture hardware, runtime and content identity and distinguish static characteristics, configured policies and dynamic observations |
+| Game capability model | Describe supported settings, valid values, dependencies, affected subsystems, application mechanisms and restart requirements |
+| Benchmark orchestration | Execute approved controlled workloads with versioned saves, routes and protocol metadata |
+| Telemetry and evidence | Preserve raw logs, normalize measurements, aggregate runs and maintain provenance |
+| Optimization reasoning | Diagnose plausible bottlenecks, generate bounded candidates and explain uncertainty |
+| User intent | Represent objectives and tradeoffs as measurable constraints |
+| Governance and reproducibility | Enforce approval, applicability, validation, audit and recovery boundaries |
+| Profile artifacts | Persist evidence-bound configurations and authority state |
 
-GRI performs benchmarking using controlled gameplay rather than synthetic benchmarks.
+Environment identity should capture CPU/GPU models, RAM/shared memory/VRAM, storage where relevant, OS/kernel/drivers, game build, Proton, Gamescope, display/dock state, power and clock policies, content/load order and configuration. Exact fingerprints and equivalence rules remain open.
 
-Authoritative benchmark runs use:
+## Scientific benchmark methodology
 
-- Dedicated benchmark save files
-- Fixed benchmark routes
-- Controlled environmental conditions
-- Controlled combat encounters
-- Multiple benchmark runs with statistical aggregation
+Start with a fixed manual route; Whiterun exterior plus an interior transition is proposed, not finalized. Include combat to expose AI, animation, scripting and particle workloads. Use dedicated versioned benchmark saves for authoritative experiments; real gameplay saves provide advisory evidence only.
 
----
+Control starting save, route, weather, time of day, player position/loadout, companions, enemy composition and combat triggers where practical. Hold graphics, runtime, OS, Proton and content constant within each repeated-run set except the explicitly tested intervention. Record power and thermal conditions.
 
-## Comprehensive Telemetry
+Statistical determinism is the selected policy: at least three runs per configuration, median-based aggregation, retained outliers and predefined rejection criteria. Frame-perfect replay is not required. Three runs are a minimum, not proof of sufficient confidence. A 10–15 minute effective validation window was suggested but not finalized. Warm-up, thermal equilibrium, route duration, sampling, variance and acceptance rules remain open. Scripted replay and multi-zone suites are future extensions.
 
-The system captures detailed runtime telemetry including:
+## Telemetry and evidence
 
-### Performance Metrics
+Full hardware/runtime telemetry is required from the outset.
 
-- Average FPS
-- 1% lows
-- Frame pacing
-- Frametime consistency
-- Stutter frequency
+| Domain | Intended measurements |
+| --- | --- |
+| Performance | Raw frametimes, average FPS, 1% lows, pacing, variance and stutter events |
+| Hardware | CPU/GPU utilization and clocks, temperatures, throttling indicators, power, RAM and VRAM |
+| Runtime | OS/driver/Proton/Gamescope versions, settings, refresh, frame caps, TDP/GPU policies and scaling |
 
-### Hardware Metrics
+MangoHud with Gamescope-aware logging is the proposed capture path. Verify metric availability, sampling, synchronization and fidelity on actual hardware in both modes. Standardize 1% lows and stutter definitions before comparing results. Preserve raw logs alongside derived summaries. Battery drain, battery health, fan acoustics and instrumented input latency are deferred.
 
-- CPU utilization
-- GPU utilization
-- CPU frequency
-- GPU frequency
-- Temperatures
-- Power consumption
-- Memory usage
-- VRAM usage
-- Thermal behavior
+## Diagnostic and optimization intelligence
 
-### Runtime Metrics
+Resource utilization is evidence, not a complete diagnosis. A saturated GPU may suggest graphics pressure; low aggregate CPU utilization does not rule out a saturated critical thread. Memory, bandwidth, power, thermals, runtime overhead and engine constraints can coexist. Relieving one bottleneck may expose another.
 
-- SteamOS version
-- Proton version
-- Gamescope configuration
-- Refresh configuration
-- Graphics settings
-- Runtime parameters
+Generate testable hypotheses and use controlled interventions to distinguish explanations. Prefer bounded rule-based heuristic exploration initially rather than exhaustive combinatorial search; the exact search strategy is proposed, not finalized.
 
----
+Each candidate should explain the proposed change, affected subsystem, rationale, expected impact, visual tradeoff, available evidence, confidence and validation plan. Estimated gains must never be presented as measured improvements. Preserve negative results for future reasoning.
 
-## Optimization Engine
+## Human governance and execution
 
-The optimization engine evaluates:
+All tiers require explicit approval. Proposed execution boundaries:
 
-- Graphics settings
-- Runtime configuration
-- Steam Deck settings
-- Gamescope configuration
-- Proton configuration
-- Launch options
-- Skyrim INI settings
-- Hardware policies
+| Tier | Scope |
+| --- | --- |
+| 1 — ordinary | Refresh, frame cap, resolution, scaling and in-game settings |
+| 2 — controlled | Evidence-required TDP limits, manual GPU clocks, Proton selection, launch options and INI edits |
+| 3 — excluded from v0 | BIOS changes, overclocking, undervolting, kernel modifications, risky system hacks and automatic mod installation/removal |
 
-Rather than applying generic presets, GRI generates evidence-backed optimization profiles based upon observed hardware behavior.
+Approval must be specific to the proposed action. Supported execution, restart requirements, audit records and rollback behavior must be specified before implementation. No autonomous optimization or invisible configuration changes.
 
----
+### Two operational modes
 
-## Explainable Recommendations
+**Authoritative offline benchmarking:** controlled saves, routes, repeated experiments and defined acceptance criteria produce candidates for authoritative profiles.
 
-Every recommendation includes:
+**Interactive runtime assistance:** observe actual gameplay, identify an opportunity, explain a specific change and its tradeoffs, request approval, apply only the supported approved change and evaluate the outcome. Restart-required changes must not be represented as live-applicable. Session results remain advisory until formally validated.
 
-- Expected performance impact
-- Visual tradeoffs
-- Supporting benchmark evidence
-- Confidence level
-- Reasoning behind the recommendation
+The system may be adaptive without being autonomous.
 
-Optimization decisions are fully transparent and reproducible.
+## Canonical optimization artifacts
 
----
+Profiles are human-readable JSON documents binding:
 
-# Human Governance
+- Hardware, runtime and content identities and applicability boundaries.
+- User intent, benchmark protocol/version, save and route identity.
+- Tested configuration and raw evidence references, telemetry summaries and validation results.
+- Human approval state and deterministic identifiers/hashes.
 
-One of the core principles of GRI is maintaining complete human authority.
+Candidate status, experimental authorization, validation, profile approval and activation are distinct concepts. Exact lifecycle transitions, canonical serialization, hash algorithms, field inclusion, audit and recovery contracts remain to be specified. A deterministic identifier does not itself establish validity or authorization.
 
-The AI may:
+An optional SQLite index may support search, comparison and analysis, but must remain derived and non-authoritative. Changed environments require revalidation; historical profiles may still be useful as advisory evidence.
 
-- Observe
-- Benchmark
-- Analyze
-- Compare
-- Recommend
-- Explain
-- Validate
+## Cross-hardware intelligence and future direction
 
-The AI may **not**:
+The Dell XPS 13 9360 is a deferred experimental comparative node, not an authoritative v0 platform. Compare responses to interventions and bottleneck pressure rather than absolute FPS. Its evidence cannot validate Steam Deck profiles. Multi-hardware schemas are required from the outset, but XPS execution is deferred.
 
-- Apply settings without explicit human approval
-- Modify runtime configuration without approval
-- Perform autonomous optimization
-- Replace authoritative profiles without authorization
+Future directions include additional games and operating systems, hardware capability modeling, comparative telemetry, regression analysis, community profile discovery and additional intent classes (cinematic, balanced, smoothness, battery saver and thermal quiet). Each requires its own evidence and validation rules.
 
-Every optimization action requires explicit human approval.
+The Local AI Capabilities discussions identify potential reuse of the generalizable foundation in computer diagnostics, bottleneck analysis and before/after repair verification. These are opportunities, not implemented integrations or a change to v0 scope. Knowledge retrieval could eventually inform reasoning, but no RAG architecture, AI provider or external project dependency has been selected.
 
----
+## Proposed development sequence
 
-# Optimization Profiles
+1. Specify versioned identity, game capability, benchmark, telemetry, governance and profile contracts.
+2. Finalize route, save, combat, duration, warm-up, outlier rules, acceptance metrics and visual evaluation.
+3. Prototype read-only environment capture and telemetry ingestion; verify metric availability.
+4. Establish repeatable native baselines for both targets, then independently validate personalized baselines.
+5. Implement bounded reasoning, approval enforcement, auditable execution and rollback; validate candidates and persist artifacts.
+6. Add interactive advisory operation after the controlled evidence path is reliable.
+7. Defer XPS execution, additional games and diagnostic integrations until the foundation is validated.
 
-Successful optimizations become authoritative profile artifacts.
+This is a proposed roadmap, not completed work or a locked implementation schedule.
 
-Each profile contains:
+## Documentation and provenance
 
-- Hardware identity
-- Runtime environment
-- Benchmark metadata
-- Graphics configuration
-- Runtime configuration
-- Telemetry summaries
-- Validation evidence
-- Human approval state
-- Deterministic identifiers
+- [PROJECT_STATUS.md](PROJECT_STATUS.md): current maturity, established decisions and unresolved specifications.
+- [extracted_chats/](extracted_chats/): historical design provenance. Skyrim Optimization Strategy is the primary design record; Local AI Capabilities and its continuation supply broader application context. Raw JSON companions are archival exports.
 
-Profiles are stored as human-readable JSON documents to ensure transparency, portability, and long-term reproducibility.
+As formal specifications mature, dedicated architecture, governance, benchmark, telemetry, artifact, design-decision and roadmap documents may be introduced under `docs/`. They do not yet exist; this README remains the architectural overview.
 
-Future versions may include an indexing database for searching and comparison while maintaining JSON artifacts as the authoritative source.
+The repository currently contains no executable source, tests, benchmark evidence or validated profiles.
 
----
-
-# Content Baselines
-
-GRI supports independent optimization domains.
-
-## Native Baseline
-
-Authoritative benchmark environment containing:
-
-- Skyrim Special Edition
-- Official DLC
-- No Creation Club content
-- No community modifications
-
-This provides a controlled reference environment.
-
-## Personalized Baseline
-
-Authoritative profiles generated using an individual's actual game installation.
-
-May include:
-
-- Creation Club content
-- Community mods
-- Custom INI configuration
-- Custom runtime configuration
-
-These profiles remain authoritative only for the validated content snapshot.
-
----
-
-# Design Principles
-
-GRI is built around several guiding principles:
-
-- Evidence over assumptions
-- Benchmark before optimization
-- Explain every recommendation
-- Human approval before execution
-- Reproducible results
-- Transparent profile artifacts
-- Hardware-aware optimization
-- Runtime-aware reasoning
-- Scientific validation over anecdotal tuning
-
----
-
-# Future Direction
-
-Although Version 0 focuses on Skyrim Special Edition running on the Steam Deck OLED, the architecture is intended to evolve into a generalized optimization governance platform capable of supporting:
-
-- Additional games
-- Additional hardware platforms
-- Cross-hardware comparison
-- Community profile sharing
-- Hardware capability modeling
-- AI-assisted benchmarking
-- Adaptive optimization recommendations
-- Comparative telemetry analysis
-- Runtime intelligence across multiple operating systems
-
----
-
-# Repository Status
-
-**Current Phase**
-
-Architecture & Governance Design
-
-Current work focuses on defining:
-
-- System architecture
-- Benchmark methodology
-- Telemetry model
-- Optimization governance
-- Profile artifact format
-- Validation framework
-- Human approval workflow
-
-Implementation begins only after the architectural foundation has been fully specified.
-
-## Detailed v0 architecture and governance
-
-The repository is named `adaptive_game_optimizer`; Game Runtime Intelligence (GRI) is the project identity used in the canonical README. ADO is an alternate project label, not a separate implemented component.
-
-### System boundaries and components
-
-The design separates hardware identity, game capability/settings schema, telemetry and benchmark capture, optimization reasoning, profile artifacts, user intent, and governance/reproducibility. These are planned components, not existing modules. The hardware/runtime/game combination is the unit of optimization. Capture CPU/GPU models, RAM and shared/VRAM characteristics, OS/kernel, driver stack, game build, Proton, Gamescope, display/dock state, content/load order, and runtime policies. Schemas should accommodate multiple hardware platforms without expanding v0 execution scope.
-
-The Steam Deck OLED is the sole authoritative v0 hardware. The Dell XPS 13 9360 is a deferred experimental comparative node: compare responses to settings and bottleneck pressure, not absolute FPS. Its evidence cannot validate Steam Deck profiles. No XPS execution support is required in v0.
-
-### Benchmark protocol
-
-Start with a single fixed manual route; Whiterun exterior plus interior transition was proposed, with exact route and combat trigger still to be specified. Combat is included to capture real AI, animation, particle and scripting pressure. Use versioned dedicated benchmark saves for authoritative testing; real gameplay saves are advisory only. Control route, save, weather, time of day, player position/loadout, companions, enemy composition and combat triggers where practical. Hold graphics, runtime, OS, Proton and content state constant within a repeated-run set. Frame-perfect replay is not required; multi-zone suites and scripted replay are future extensions.
-
-Statistical determinism is the selected policy: at least three runs per configuration, median-based aggregation rather than best-run selection, with outliers retained and evidence-bound. Define objective rejection criteria before excluding runs from scoring. A 10–15 minute effective validation window was suggested, not finalized; warm-up, thermal equilibrium, duration, sampling and acceptance thresholds remain open. Plugged-in testing is the baseline; document power conditions for both display targets.
-
-### Telemetry and objective
-
-Full hardware/runtime telemetry is required from the outset. Capture raw frametimes, average FPS, 1% lows, pacing/variance, stutter events, CPU/GPU utilization and clocks, temperatures, throttling indicators, power, RAM/VRAM, refresh, TDP/GPU policies and scaling state. MangoHud with Gamescope-aware logging is the proposed capture path; availability and fidelity of each metric must be tested. Battery drain, battery health, fan acoustics and instrumented input latency are deferred.
-
-Smoothness is the primary objective; maximize visual fidelity only within the accepted smoothness envelope. The handheld 45 FPS target implies about 22.22 ms per frame; docked 40 FPS implies 25 ms. These are target budgets, not measured outcomes. FSR is a candidate; XeSS may be evaluated only if supported by the actual runtime. Define visual assessment, stutter thresholds and statistical acceptance rules before claiming a validated improvement.
-
-### Runtime authority and interactive operation
-
-All changes require explicit human approval, including experimental changes before benchmarking and final profile activation. Proposed safety tiers:
-
-- Tier 1: refresh, frame cap, resolution, scaling and in-game settings.
-- Tier 2: evidence-required TDP limits, GPU clocks, Proton selection, launch options and INI edits.
-- Tier 3: excluded from v0 — BIOS changes, overclocking, undervolting, kernel modifications, risky system hacks and automatic mod installation/removal.
-
-Two modes are intended: controlled offline benchmarking for authoritative profiles, and interactive runtime assistance for session-scoped advice. In the latter, the AI observes, proposes a specific change with rationale and tradeoffs, requests approval, applies only the approved supported change, and evaluates the outcome. Restart-required changes must not be represented as live-applicable. Interactive results remain advisory until formally validated. No hidden or continuous autonomous retuning is allowed. The earlier blanket prohibition on applying settings is understood as a prohibition on unapproved execution, not on explicitly authorized orchestration.
-
-### Profile authority and search
-
-Maintain independent native (base game plus official expansions only; no Creation Club, community mods, SKSE, ENB/ReShade or additional frameworks) and personalized content snapshots. Bind personalized authority to exact installed content, load order and runtime configuration. A changed snapshot requires revalidation rather than automatic transfer of authority.
-
-Canonical human-readable JSON artifacts should bind hardware/runtime/content identity, benchmark version, settings, intent, raw evidence references, telemetry summaries, validation results, approval state and deterministic identifiers/hashes. Candidate profiles remain advisory until evidence, validation and explicit approval are complete. An optional SQLite index may support discovery and comparisons but is never the source of authority. Canonical serialization, hashing and approval/audit contracts remain to be specified.
-
-The proposed v0 search strategy is bounded, rule-based heuristic exploration under human approval, not autonomous combinatorial optimization. Explain expected impact, affected subsystem, tradeoffs, evidence and confidence; distinguish predictions from measured results. More advanced search and user-intent classes (cinematic, balanced, smoothness, battery saver, thermal quiet) are future possibilities.
-
-### Broader applications
-
-The Local AI Capabilities discussions identify potential reuse of GRI's hardware-aware benchmarking and evidence methodology in an AI computer diagnostician, bottleneck analysis and before/after repair verification. These are portfolio-level opportunities, not implemented integrations or a change to the Skyrim v0 scope. No local/cloud AI provider or external project dependency has been selected for GRI.
-
-## Development sequence
-
-1. Specify versioned hardware/runtime/content, game capability, benchmark, telemetry and profile contracts.
-2. Finalize the route, save states, combat trigger, run duration, warm-up, outlier policy, acceptance metrics and visual evaluation.
-3. Prototype read-only environment capture and MangoHud/Gamescope evidence ingestion; verify metric availability on the Deck.
-4. Establish repeatable native baselines for both display targets, then independently validate personalized baselines.
-5. Implement bounded candidate reasoning, explicit approval and auditable execution/rollback boundaries; validate candidate profiles and persist canonical artifacts.
-6. Add interactive advisory operation after the controlled evidence path is reliable; defer XPS execution and broader platform integrations.
-
-This sequence is a proposed implementation roadmap, not a claim of completed work. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for current verification and open work.
-
-## Historical sources
-
-The three human-visible conversation exports in [extracted_chats/](extracted_chats/) provide design history. Skyrim Optimization Strategy is the primary design record; Local AI Capabilities and its continuation provide portfolio/application context. Raw JSON companions are archival exports. The canonical repository currently contains documentation and conversation archives only, with no executable source, benchmark evidence, tests or validated profiles.
-
-
----
-
-# License
+## License
 
 License to be determined.
