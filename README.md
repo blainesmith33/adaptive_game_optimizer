@@ -4,6 +4,8 @@
 
 ---
 
+> **Canonical repository status (2026-12-08):** This branch currently contains documentation only. The capabilities described below are design targets, not verified executable features in this repository.
+
 # Overview
 
 Game Runtime Intelligence (GRI) is an AI-assisted optimization platform designed to scientifically analyze, benchmark, optimize, validate, and govern game performance across specific hardware and software environments.
